@@ -170,7 +170,11 @@
       "id": "vacated",
       "type": "self_announce",
       "speaker": "pilot",
-      "prompt": "Report the runway vacated.",
+      "prompt": "You have vacated via {{runway.vacateVia}}. Report the runway vacated.",
+      "visual": {
+        "kind": "ground",
+        "position": "Taxiway {{runway.vacateVia}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, runway {{runway}} vacated.",
       "requiredElements": [
         {
