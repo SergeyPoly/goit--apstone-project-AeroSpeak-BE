@@ -116,6 +116,10 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "You turned around at the threshold. Announce lined up and ready to take off.",
+      "visual": {
+        "kind": "ground",
+        "position": "Lined up runway {{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, lined up runway {{runway}}, taking off.",
       "requiredElements": [
         {

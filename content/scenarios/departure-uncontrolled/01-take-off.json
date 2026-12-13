@@ -77,6 +77,10 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "You are at the holding point and final is clear. Announce lining up runway {{runway}}.",
+      "visual": {
+        "kind": "ground",
+        "position": "Holding point runway {{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, lining up runway {{runway}}.",
       "requiredElements": [
         {
@@ -122,6 +126,10 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "Announce that you are taking off and will leave the circuit via {{departure.exit}}.",
+      "visual": {
+        "kind": "ground",
+        "position": "Lined up runway {{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, taking off runway {{runway}}, departing via {{departure.exit}}.",
       "requiredElements": [
         {

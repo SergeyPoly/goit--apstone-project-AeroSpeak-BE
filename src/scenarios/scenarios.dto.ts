@@ -57,7 +57,16 @@ export class AirspaceVisualDto {
   @ApiProperty({ enum: ['inbound', 'outbound'] }) direction: 'inbound' | 'outbound';
 }
 
-@ApiExtraModels(TextVisualDto, PatternVisualDto, AirspaceVisualDto)
+export class GroundVisualDto {
+  @ApiProperty({ enum: ['ground'] }) kind: 'ground';
+  @ApiProperty({
+    description:
+      'Where the aircraft is on the aerodrome chart, worded like the briefing "Position", e.g. "Lined up runway 28"',
+  })
+  position: string;
+}
+
+@ApiExtraModels(TextVisualDto, PatternVisualDto, AirspaceVisualDto, GroundVisualDto)
 export class ScenarioStepDto {
   @ApiProperty() id: string;
   @ApiProperty({
@@ -85,11 +94,12 @@ export class ScenarioStepDto {
   @ApiPropertyOptional() phraseologyReferenceId?: string;
   @ApiPropertyOptional({
     description:
-      'UI metadata, does not affect scoring. Without it the practice screen shows the aerodrome ground chart.',
+      'UI metadata, does not affect scoring. Without it the practice screen shows the aerodrome ground chart at the briefing Position.',
     oneOf: [
       { $ref: getSchemaPath(TextVisualDto) },
       { $ref: getSchemaPath(PatternVisualDto) },
       { $ref: getSchemaPath(AirspaceVisualDto) },
+      { $ref: getSchemaPath(GroundVisualDto) },
     ],
     discriminator: {
       propertyName: 'kind',
@@ -97,10 +107,11 @@ export class ScenarioStepDto {
         text: getSchemaPath(TextVisualDto),
         pattern: getSchemaPath(PatternVisualDto),
         airspace: getSchemaPath(AirspaceVisualDto),
+        ground: getSchemaPath(GroundVisualDto),
       },
     },
   })
-  visual?: TextVisualDto | PatternVisualDto | AirspaceVisualDto;
+  visual?: TextVisualDto | PatternVisualDto | AirspaceVisualDto | GroundVisualDto;
 }
 
 export class ScenarioSummaryDto {

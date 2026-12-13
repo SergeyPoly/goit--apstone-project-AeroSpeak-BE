@@ -124,6 +124,10 @@
       "type": "pilot_request",
       "speaker": "pilot",
       "prompt": "You have vacated via {{runway.vacateVia}}. Call Ground and request taxi to the general aviation apron.",
+      "visual": {
+        "kind": "ground",
+        "position": "Taxiway {{runway.vacateVia}}"
+      },
       "expectedPilotResponse": "{{ground}}, {{callsign}}, runway vacated via {{runway.vacateVia}}, request taxi to general aviation apron.",
       "requiredElements": [
         {
@@ -168,6 +172,10 @@
       "type": "pilot_readback",
       "speaker": "atc",
       "prompt": "Read back the taxi-in route.",
+      "visual": {
+        "kind": "ground",
+        "position": "Taxiway {{runway.vacateVia}}"
+      },
       "atcText": "{{callsign}}, {{ground}}, taxi to general aviation apron via {{runway.taxiInRoute}}.",
       "expectedPilotResponse": "Taxi to general aviation apron via {{runway.taxiInRoute}}, {{callsign}}.",
       "requiredElements": [

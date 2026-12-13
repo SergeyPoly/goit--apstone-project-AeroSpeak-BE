@@ -44,6 +44,14 @@ export const stepVisualSchema = z.discriminatedUnion('kind', [
     point: z.string().min(1),
     direction: z.enum(['inbound', 'outbound']),
   }),
+  // On the ground, when the aircraft has moved from the briefing "Position" (e.g. lined up after
+  // "line up and wait"): aerodrome chart with the aircraft at this spot. Put {{runway}} in it, so
+  // every variant shows the aircraft on its own runway in use.
+  z.object({
+    kind: z.literal('ground'),
+    // Same wording as the briefing "Position", e.g. "Lined up runway {{runway}}".
+    position: z.string().min(1),
+  }),
 ]);
 
 export const scenarioStepSchema = z
