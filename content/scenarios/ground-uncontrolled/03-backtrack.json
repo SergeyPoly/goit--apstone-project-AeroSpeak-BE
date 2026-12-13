@@ -31,7 +31,7 @@
     },
     {
       "label": "Position",
-      "value": "Holding point runway {{runway}}"
+      "value": "Holding point Charlie"
     },
     {
       "label": "Runway",
@@ -47,7 +47,7 @@
     "title": "Backtracking",
     "shortExplanation": "Backtrack means taxiing on the runway in the opposite direction to the take-off direction.",
     "overview": [
-      "When there is no taxiway to the threshold, you taxi along the runway and turn around at its end.",
+      "When you enter the runway away from the threshold, for example from a taxiway in the middle, you taxi along the runway and turn around at its end to use the full length.",
       "While you backtrack the runway is occupied, so announce entering and backtracking, then report lined up.",
       "At a controlled aerodrome backtracking is a runway clearance and is always read back."
     ],
@@ -69,7 +69,7 @@
       "id": "entering",
       "type": "self_announce",
       "speaker": "pilot",
-      "prompt": "There is no taxiway to the runway threshold. Announce entering runway {{runway}} and backtracking.",
+      "prompt": "You hold short on Charlie, which joins the middle of the runway. For the full length, announce entering runway {{runway}} and backtracking.",
       "expectedPilotResponse": "{{radio}}, {{callsign}}, entering runway {{runway}} and backtracking.",
       "requiredElements": [
         {

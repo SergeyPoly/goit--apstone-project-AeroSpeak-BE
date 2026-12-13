@@ -57,8 +57,8 @@ landing and touch-and-go clearances; Piła Radio gives it with the airfield info
 | Runway in use in scenarios | 21 | assumption |
 | Weather | presets from `weather.json` | examples, all favour runway 21 |
 | Runway in OSM | tagged `21R/03L`, which hints at a parallel strip (03R/21L, likely grass) that OSM does not map | **check**; scenarios say plain 03/21 |
-| Taxiways | Alpha (south), Bravo (apron ↔ runway 03 threshold), Charlie (along the apron), Delta (parallel taxiway apron ↔ runway 21 threshold); OSM has no taxiway refs | team (2026-12-13), **unverified** against the AIP |
-| Taxi route | to holding point runway 21 via Delta, runway 03 via Bravo; vacate at the runway end: runway 21 via Bravo, runway 03 via Delta | team (2026-12-13), see conflicts below |
+| Taxiways | Alpha (south), Bravo (apron ↔ runway 03 threshold), Charlie (along the apron, crosses the middle of the runway), Delta (parallel taxiway from the runway 21 threshold across the apron to the runway 03 threshold); OSM has no taxiway refs | team (2026-12-13), **unverified** against the AIP |
+| Taxi route | to holding point runway 21 via Delta, runway 03 via Charlie, Delta; vacate at the runway end: runway 21 via Bravo, runway 03 via Delta | team (2026-12-13), see conflicts below |
 | Pattern | right-hand circuit runway 21 | team (2026-10-29) |
 | VFR points | ZULU (north-west), DELTA (north-east), KILO (south-west) | AIP VFR AD 4 EPPI 4-1 (16 APR 2026) |
 | Arrival from / departure to Poznań in scenarios | via KILO | KILO is on the Poznań side |
@@ -153,9 +153,9 @@ En route charts are not drawn yet.
 - **EPPO `ground-ctrl-taxi-clearance` / `dep-ctrl-ready-take-off`**: "taxi to holding point
   runway 28 via Alpha" fits OSM (Alpha joins the runway 28 threshold), but the route from
   the GA apron probably also uses H1 or H2. Fine for practice; check the AIP.
-- **EPPI `ground-unc-backtrack`**: entering runway 21 and backtracking. OSM shows a parallel
-  taxiway up to the runway 21 threshold, so a backtrack would only be needed when entering
-  mid-runway. Acceptable as a practice case; confirm local procedure.
+- **EPPI `ground-unc-backtrack`** (fixed 2026-12-13): said there was no taxiway to the threshold,
+  but Delta runs to both thresholds. Now the aircraft enters from Charlie, which crosses the
+  middle of the runway, and backtracks for the full length.
 
 ## En route
 
