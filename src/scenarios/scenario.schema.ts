@@ -47,6 +47,12 @@ export const stepVisualSchema = z.discriminatedUnion('kind', [
   // On the ground, when the aircraft has moved from the briefing "Position" (e.g. lined up after
   // "line up and wait"): aerodrome chart with the aircraft at this spot. Put {{runway}} in it, so
   // every variant shows the aircraft on its own runway in use.
+  // Over the aerodrome: aerodrome airspace chart with the aircraft above the ARP on this heading
+  // (degrees, 360 = north), e.g. en route steps with no chart of their own.
+  z.object({
+    kind: z.literal('overhead'),
+    heading: z.number().int().min(1).max(360),
+  }),
   z.object({
     kind: z.literal('ground'),
     // Same wording as the briefing "Position", e.g. "Lined up runway {{runway}}".

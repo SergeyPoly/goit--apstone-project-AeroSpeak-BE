@@ -55,7 +55,7 @@ This repo is the NestJS backend. The React frontend lives in a separate repo.
   `GET /packs` and `GET /scenarios/:id`. Frontend-only data stays in the frontend repo:
   `sections.json` (grouping of packs) and ATC audio in `public/audio/atc/`.
   A step's optional `visual` is UI metadata (drill text, circuit diagram, aerodrome
-  airspace chart or ground position, see `content/aerodromes.md`) and never affects scoring. `atcAudio` is not
+  airspace chart, overhead heading or ground position, see `content/aerodromes.md`) and never affects scoring. `atcAudio` is not
   written in content: the loader derives it from the rendered text,
   `/audio/atc/<sha256 of atcText, 16 hex>.mp3`, so every variant has its own file.
 

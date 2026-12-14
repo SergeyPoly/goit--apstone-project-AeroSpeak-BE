@@ -66,7 +66,21 @@ export class GroundVisualDto {
   position: string;
 }
 
-@ApiExtraModels(TextVisualDto, PatternVisualDto, AirspaceVisualDto, GroundVisualDto)
+export class OverheadVisualDto {
+  @ApiProperty({ enum: ['overhead'] }) kind: 'overhead';
+  @ApiProperty({
+    description: 'Aircraft heading over the aerodrome on its airspace chart, degrees, 360 = north',
+  })
+  heading: number;
+}
+
+@ApiExtraModels(
+  TextVisualDto,
+  PatternVisualDto,
+  AirspaceVisualDto,
+  OverheadVisualDto,
+  GroundVisualDto,
+)
 export class ScenarioStepDto {
   @ApiProperty() id: string;
   @ApiProperty({
@@ -99,6 +113,7 @@ export class ScenarioStepDto {
       { $ref: getSchemaPath(TextVisualDto) },
       { $ref: getSchemaPath(PatternVisualDto) },
       { $ref: getSchemaPath(AirspaceVisualDto) },
+      { $ref: getSchemaPath(OverheadVisualDto) },
       { $ref: getSchemaPath(GroundVisualDto) },
     ],
     discriminator: {
@@ -107,11 +122,13 @@ export class ScenarioStepDto {
         text: getSchemaPath(TextVisualDto),
         pattern: getSchemaPath(PatternVisualDto),
         airspace: getSchemaPath(AirspaceVisualDto),
+        overhead: getSchemaPath(OverheadVisualDto),
         ground: getSchemaPath(GroundVisualDto),
       },
     },
   })
-  visual?: TextVisualDto | PatternVisualDto | AirspaceVisualDto | GroundVisualDto;
+  visual?:
+    TextVisualDto | PatternVisualDto | AirspaceVisualDto | OverheadVisualDto | GroundVisualDto;
 }
 
 export class ScenarioSummaryDto {
