@@ -139,10 +139,10 @@ re-fetch from the OSM API (bbox `16.78,52.405,16.86,52.44` and `16.68,53.15,16.7
 Which chart a step shows depends on where the aircraft is: on the ground, no `visual`
 (ground chart at the briefing "Position"), or `ground` with a `position` once the aircraft has
 moved from there (for example "Lined up runway {{runway}}" after "line up and wait"; always
-through `{{runway}}`, so the aircraft is on the runway in use of each variant); in, joining or leaving the circuit, `pattern`; in the aerodrome airspace,
-`airspace` with a VFR point and `inbound` / `outbound`, or `overhead` with a heading for a position
-off that chart, drawn over the aerodrome (simplified VFR operations chart, redrawn
-from AIP AD 2 EPPO 13-1 and AIP VFR AD 4 EPPI 4-1). EPPO points use the AIP coordinates;
+through `{{runway}}`, so the aircraft is on the runway in use of each variant); in, joining or
+leaving the circuit, `pattern`; in the aerodrome airspace, `airspace` with a VFR point and
+`inbound` / `outbound`, or `overhead` with a heading for a position off that chart, drawn over
+the aerodrome (simplified VFR operations chart, redrawn from AIP AD 2 EPPO 13-1 and AIP VFR AD 4 EPPI 4-1). EPPO points use the AIP coordinates;
 EPPI has no coordinate table, so its points are read off the chart grid (± a few hundred metres).
 En route charts are not drawn yet.
 

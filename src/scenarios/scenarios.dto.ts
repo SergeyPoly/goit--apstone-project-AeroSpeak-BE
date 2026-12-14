@@ -69,6 +69,9 @@ export class GroundVisualDto {
 export class OverheadVisualDto {
   @ApiProperty({ enum: ['overhead'] }) kind: 'overhead';
   @ApiProperty({
+    type: 'integer',
+    minimum: 1,
+    maximum: 360,
     description: 'Aircraft heading over the aerodrome on its airspace chart, degrees, 360 = north',
   })
   heading: number;
