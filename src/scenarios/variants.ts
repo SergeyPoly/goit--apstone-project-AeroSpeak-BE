@@ -207,9 +207,13 @@ export function buildVariables(context: VariantContext): Variables {
   if (runway) {
     vars.runway = runway.designator;
     vars['runway.circuit'] = runway.circuit;
-    for (const key of ['taxiRoute', 'vacateSide', 'vacateVia', 'taxiInRoute'] as const) {
+    for (const key of ['vacateSide', 'vacateVia'] as const) {
       const value = runway[key];
       if (value) vars[`runway.${key}`] = value;
+    }
+    for (const key of ['taxiRoute', 'taxiInRoute'] as const) {
+      const route = runway[key];
+      if (route) vars[`runway.${key}`] = routeSpellings(route);
     }
   }
   if (weather) {
@@ -220,6 +224,16 @@ export function buildVariables(context: VariantContext): Variables {
     if (weather.atis) vars.atis = weather.atis;
   }
   return vars;
+}
+
+/**
+ * A taxi route as written ("Charlie, Delta") and as pilots also say it ("Charlie and Delta"),
+ * so a readback with "and" is accepted too.
+ */
+function routeSpellings(route: string): VariableValue {
+  const lastComma = route.lastIndexOf(', ');
+  if (lastComma === -1) return route;
+  return [route, `${route.slice(0, lastComma)} and ${route.slice(lastComma + 2)}`];
 }
 
 /** Route fields as `{{arrival.entry}}`; a VFR point also gives `{{arrival.entry.location}}`. */

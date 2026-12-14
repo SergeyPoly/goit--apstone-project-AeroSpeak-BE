@@ -170,8 +170,8 @@
       "id": "taxiing",
       "type": "self_announce",
       "speaker": "pilot",
-      "prompt": "Announce that you are taxiing to the holding point of the runway in use.",
-      "expectedPilotResponse": "{{radio}}, {{callsign}}, taxiing to holding point runway {{runway}}.",
+      "prompt": "Announce that you are taxiing to the holding point of the runway in use via {{runway.taxiRoute}}.",
+      "expectedPilotResponse": "{{radio}}, {{callsign}}, taxiing to holding point runway {{runway}} via {{runway.taxiRoute}}.",
       "requiredElements": [
         {
           "id": "station",
@@ -197,7 +197,7 @@
             "taxiing to the holding point",
             "taxi to holding point"
           ],
-          "weight": 35
+          "weight": 30
         },
         {
           "id": "runway",
@@ -205,8 +205,16 @@
           "acceptedVariants": [
             "runway {{runway}}"
           ],
-          "weight": 35,
+          "weight": 25,
           "critical": true
+        },
+        {
+          "id": "route",
+          "label": "Via {{runway.taxiRoute}}",
+          "acceptedVariants": [
+            "via {{runway.taxiRoute}}"
+          ],
+          "weight": 15
         }
       ],
       "criticalElements": [

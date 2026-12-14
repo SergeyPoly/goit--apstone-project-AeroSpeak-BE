@@ -64,6 +64,12 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "Final, you plan a touch-and-go. Report.",
+      "visual": {
+        "kind": "pattern",
+        "side": "{{runway.circuit}}",
+        "position": "final",
+        "runway": "{{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, final runway {{runway}}, touch-and-go.",
       "requiredElements": [
         {
@@ -118,6 +124,12 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "Next circuit, final again. This time it is a full stop.",
+      "visual": {
+        "kind": "pattern",
+        "side": "{{runway.circuit}}",
+        "position": "final",
+        "runway": "{{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, final runway {{runway}}, full stop.",
       "requiredElements": [
         {
@@ -170,7 +182,11 @@
       "id": "vacated",
       "type": "self_announce",
       "speaker": "pilot",
-      "prompt": "Report the runway vacated.",
+      "prompt": "You have vacated via {{runway.vacateVia}}. Report the runway vacated.",
+      "visual": {
+        "kind": "ground",
+        "position": "Taxiway {{runway.vacateVia}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, runway {{runway}} vacated.",
       "requiredElements": [
         {

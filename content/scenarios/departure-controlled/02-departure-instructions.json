@@ -33,6 +33,10 @@
       "value": "{{aircraft}}"
     },
     {
+      "label": "Position",
+      "value": "Holding point runway {{runway}}"
+    },
+    {
       "label": "Runway",
       "value": "{{runway}}"
     },

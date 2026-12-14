@@ -155,6 +155,10 @@
       "type": "pilot_readback",
       "speaker": "atc",
       "prompt": "Read back the take-off clearance.",
+      "visual": {
+        "kind": "ground",
+        "position": "Lined up runway {{runway}}"
+      },
       "atcText": "{{callsign}}, runway {{runway}}, cleared for take-off, wind {{wind}}.",
       "expectedPilotResponse": "Runway {{runway}}, cleared for take-off, {{callsign}}.",
       "requiredElements": [

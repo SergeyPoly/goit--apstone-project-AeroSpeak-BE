@@ -57,8 +57,8 @@ landing and touch-and-go clearances; Piła Radio gives it with the airfield info
 | Runway in use in scenarios | 21 | assumption |
 | Weather | presets from `weather.json` | examples, all favour runway 21 |
 | Runway in OSM | tagged `21R/03L`, which hints at a parallel strip (03R/21L, likely grass) that OSM does not map | **check**; scenarios say plain 03/21 |
-| Taxiways | not named in scenarios ("apron", "holding point runway 21"); OSM has no taxiway refs | **unverified** |
-| Taxi route | OSM shows a parallel taxiway from the aprons to the runway 21 threshold | see conflicts below |
+| Taxiways | Alpha (south), Bravo (apron ↔ runway 03 threshold), Charlie (along the apron, crosses the middle of the runway), Delta (parallel taxiway from the runway 21 threshold across the apron to the runway 03 threshold); OSM has no taxiway refs | team (2026-12-13), **unverified** against the AIP |
+| Taxi route | to holding point runway 21 or 03 via Charlie, Delta; vacate at the runway end: runway 21 via Bravo, runway 03 via Delta | team (2026-12-13), see conflicts below |
 | Pattern | right-hand circuit runway 21 | team (2026-10-29) |
 | VFR points | ZULU (north-west), DELTA (north-east), KILO (south-west) | AIP VFR AD 4 EPPI 4-1 (16 APR 2026) |
 | Arrival from / departure to Poznań in scenarios | via KILO | KILO is on the Poznań side |
@@ -137,9 +137,12 @@ north" or "Delta") are shown as "off chart". The generator scripts are not in th
 re-fetch from the OSM API (bbox `16.78,52.405,16.86,52.44` and `16.68,53.15,16.75,53.195`).
 
 Which chart a step shows depends on where the aircraft is: on the ground, no `visual`
-(ground chart); in, joining or leaving the circuit, `pattern`; in the aerodrome airspace,
-`airspace` with a VFR point and `inbound` / `outbound` (simplified VFR operations chart, redrawn
-from AIP AD 2 EPPO 13-1 and AIP VFR AD 4 EPPI 4-1). EPPO points use the AIP coordinates;
+(ground chart at the briefing "Position"), or `ground` with a `position` once the aircraft has
+moved from there (for example "Lined up runway {{runway}}" after "line up and wait"; always
+through `{{runway}}`, so the aircraft is on the runway in use of each variant); in, joining or
+leaving the circuit, `pattern`; in the aerodrome airspace, `airspace` with a VFR point and
+`inbound` / `outbound`, or `overhead` with a heading for a position off that chart, drawn over
+the aerodrome (simplified VFR operations chart, redrawn from AIP AD 2 EPPO 13-1 and AIP VFR AD 4 EPPI 4-1). EPPO points use the AIP coordinates;
 EPPI has no coordinate table, so its points are read off the chart grid (± a few hundred metres).
 En route charts are not drawn yet.
 
@@ -151,9 +154,9 @@ En route charts are not drawn yet.
 - **EPPO `ground-ctrl-taxi-clearance` / `dep-ctrl-ready-take-off`**: "taxi to holding point
   runway 28 via Alpha" fits OSM (Alpha joins the runway 28 threshold), but the route from
   the GA apron probably also uses H1 or H2. Fine for practice; check the AIP.
-- **EPPI `ground-unc-backtrack`**: entering runway 21 and backtracking. OSM shows a parallel
-  taxiway up to the runway 21 threshold, so a backtrack would only be needed when entering
-  mid-runway. Acceptable as a practice case; confirm local procedure.
+- **EPPI `ground-unc-backtrack`** (fixed 2026-12-13): said there was no taxiway to the threshold,
+  but Delta runs to both thresholds. Now the aircraft enters from Charlie, which crosses the
+  middle of the runway, and backtracks for the full length.
 
 ## En route
 

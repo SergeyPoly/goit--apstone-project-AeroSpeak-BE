@@ -76,6 +76,11 @@
       "type": "pilot_request",
       "speaker": "pilot",
       "prompt": "You are over {{departure.exit}}, {{departure.exit.location}} of {{city}}, at 2500 feet, flying VFR to {{departure.to}}. Make the initial call to {{information}}.",
+      "visual": {
+        "kind": "airspace",
+        "point": "{{departure.exit}}",
+        "direction": "outbound"
+      },
       "expectedPilotResponse": "{{information}}, {{callsign}}, VFR from {{city}} to {{departure.to}}, overhead {{departure.exit}}, altitude 2500 feet.",
       "requiredElements": [
         {
@@ -127,6 +132,11 @@
       "type": "pilot_readback",
       "speaker": "atc",
       "prompt": "FIS identifies you. Read back squawk and QNH.",
+      "visual": {
+        "kind": "airspace",
+        "point": "{{departure.exit}}",
+        "direction": "outbound"
+      },
       "atcText": "{{callsign}}, {{information}}, flight information service, squawk 5201, QNH {{qnh}}.",
       "expectedPilotResponse": "Squawk 5201, QNH {{qnh}}, {{callsign}}.",
       "requiredElements": [

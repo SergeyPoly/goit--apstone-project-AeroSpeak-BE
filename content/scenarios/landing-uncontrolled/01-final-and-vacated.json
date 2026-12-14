@@ -73,6 +73,12 @@
       "type": "self_announce",
       "speaker": "pilot",
       "prompt": "You are on final for a full-stop landing. Report.",
+      "visual": {
+        "kind": "pattern",
+        "side": "{{runway.circuit}}",
+        "position": "final",
+        "runway": "{{runway}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, final runway {{runway}}, full stop.",
       "requiredElements": [
         {
@@ -125,7 +131,11 @@
       "id": "vacated",
       "type": "self_announce",
       "speaker": "pilot",
-      "prompt": "You have left the runway. Report vacated and that you are taxiing to the apron.",
+      "prompt": "You have vacated via {{runway.vacateVia}}. Report vacated and that you are taxiing to the apron.",
+      "visual": {
+        "kind": "ground",
+        "position": "Taxiway {{runway.vacateVia}}"
+      },
       "expectedPilotResponse": "{{radio}}, {{callsign}}, runway {{runway}} vacated, taxiing to the apron.",
       "requiredElements": [
         {

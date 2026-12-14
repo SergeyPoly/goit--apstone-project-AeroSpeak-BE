@@ -211,6 +211,19 @@ describe('scenario variants', () => {
     });
   });
 
+  it('accepts a taxi route of several taxiways with "and" as well', () => {
+    const routeVars = buildVariables({
+      ...context,
+      runway: { designator: '21', heading: 210, circuit: 'right', taxiRoute: 'Charlie, Delta' },
+    });
+
+    expect(renderText('via {{runway.taxiRoute}}', routeVars)).toBe('via Charlie, Delta');
+    expect(renderAlternatives('via {{runway.taxiRoute}}', routeVars)).toEqual([
+      'via Charlie, Delta',
+      'via Charlie and Delta',
+    ]);
+  });
+
   it('fails on an unknown placeholder', () => {
     expect(() => renderText('{{runway.vacateVia}}', vars)).toThrow('{{runway.vacateVia}}');
   });

@@ -67,6 +67,10 @@
       "type": "atc_instruction",
       "speaker": "atc",
       "prompt": "FIS asked you to report over {{arrival.waypoint}}. You are overhead now at 2500 feet.",
+      "visual": {
+        "kind": "overhead",
+        "heading": 360
+      },
       "atcText": "{{callsign}}, {{information}}, report over {{arrival.waypoint}}.",
       "expectedPilotResponse": "{{callsign}}, over {{arrival.waypoint}}, altitude 2500 feet.",
       "requiredElements": [
@@ -103,6 +107,10 @@
       "type": "pilot_readback",
       "speaker": "atc",
       "prompt": "FIS hands you over to {{approach}}. Read back.",
+      "visual": {
+        "kind": "overhead",
+        "heading": 360
+      },
       "atcText": "{{callsign}}, contact {{approach}} {{approach.freq}}.",
       "expectedPilotResponse": "Contact {{approach}} {{approach.freq}}, {{callsign}}.",
       "requiredElements": [

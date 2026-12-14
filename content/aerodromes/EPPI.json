@@ -26,12 +26,16 @@
     {
       "designator": "21",
       "heading": 210,
-      "circuit": "right"
+      "circuit": "right",
+      "taxiRoute": "Charlie, Delta",
+      "vacateVia": "Bravo"
     },
     {
       "designator": "03",
       "heading": 30,
-      "circuit": "left"
+      "circuit": "left",
+      "taxiRoute": "Charlie, Delta",
+      "vacateVia": "Delta"
     }
   ],
   "vfrPoints": [
